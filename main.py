@@ -7,6 +7,9 @@ LINE = "I woke at six, blinked once, and that blink had a three-hour layover in 
 
 
 def main() -> None:
+    # Gate: one line, 1-120 characters, exactly as judged.
+    if not 1 <= len(LINE) <= 120 or "\n" in LINE:
+        raise ValueError(f"line must be 1-120 chars on one line, got {len(LINE)}")
     output_path = "/output/entry.txt"
     try:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
